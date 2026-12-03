@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="final_project.css">
+    <link rel="shortcut icon" href="../../Photos/favicon.ico" type="image/x-icon">
+    <title>Apply to UA!</title>
+</head>
+<body>
+    <header><h1>UA Application</h1></header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="heroes.html">Heroes</a>
+        <a href="villains.html">Villains</a>
+        <a href="storyarcs.html">Story Arcs</a>
+        <a class="current" href="apply.html">Apply to UA!</a>
+    </nav>
+    <main>
+        <form id="uaForm">
+            <div class="form-row">
+                <label for="Name">Name</label>
+                <input id="Name" type="text" placeholder="Name">
+            </div>
+            <div class="form-row">
+                <label for="heroName">Hero Name</label>
+                <input id="heroName" type="text" placeholder="Hero Name">
+            </div>
+            <div class="form-row">
+                <label for="quirk">Quirk</label>
+                <input id="quirk" type="text" placeholder="Enter Your Quirk">
+            </div>
+            <div class="form-row">
+                <h3>Which course are you applying for?</h3>
+                <input id="herocourse" type="radio" name="choose_class" value="Hero Course">
+                <label for="herocourse">Hero Course</label>
+                <input id="supportcourse" type="radio" name="choose_class" value="Support Course">
+                <label for="supportcourse">Support Course</label>
+            </div>
+            <div id="reason" class="form-row">
+                <label for="why">Why do you want to be a hero?</label>
+                <textarea name="why" id="why" rows="6"></textarea>
+            </div>
+            <div class="form-row">
+                <input id="promise" type="checkbox">
+                <label for="promise">I promise to go beyond - Plus Ultra!</label>
+            </div>
+            <div id="button" class="form-row">
+                <input type="submit" value="Submit Application">
+            </div>
+        </form>
+    </main>
+    <footer>&copy; 2026 Kepu Fifita</footer>
+</body>
+</html>
