@@ -1,3 +1,6 @@
+// AI disclosure: this form script was written with help from Claude (AI assistant),
+// which provided the starter structure and guided me through filling it in.
+
 // 1. Grab the form
 const form = document.getElementById("uaForm");   // hint: the id on your <form>
 
