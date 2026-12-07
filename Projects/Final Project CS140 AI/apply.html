@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Join the hero academy and apply with this application!">
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap">
+    <link rel="stylesheet" href="final_project.css">
+    <title>Apply to UA! | Go Beyond!</title>
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to main content</a>
+    <header>
+        <h1>UA Application</h1>
+        <p class="tagline">Your journey to becoming a hero starts here</p>
+    </header>
+    <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="heroes.html">Heroes</a>
+        <a href="villains.html">Villains</a>
+        <a href="storyarcs.html">Story Arcs</a>
+        <a class="current" href="apply.html" aria-current="page">Apply to UA!</a>
+    </nav>
+    <main id="content">
+        <h2 class="intro">Apply to U.A. High School</h2>
+        <form id="uaForm" novalidate>
+            <div class="form-row">
+                <label for="Name">Name</label>
+                <input id="Name" type="text" placeholder="Name" autocomplete="name" aria-describedby="Name-error">
+                <p class="error" id="Name-error"></p>
+            </div>
+            <div class="form-row">
+                <label for="heroName">Hero Name</label>
+                <input id="heroName" type="text" placeholder="Hero Name" aria-describedby="heroName-error">
+                <p class="error" id="heroName-error"></p>
+            </div>
+            <div class="form-row">
+                <label for="quirk">Quirk</label>
+                <select id="quirk" name="quirk" aria-describedby="quirk-error">
+                    <option value="">-- Choose your quirk --</option>
+                    <optgroup label="Legendary Quirks">
+                        <option>One For All</option>
+                        <option>Hellflame</option>
+                        <option>Fierce Wings</option>
+                    </optgroup>
+                    <optgroup label="Emitter Quirks">
+                        <option>Explosion</option>
+                        <option>Half-Cold, Half-Hot</option>
+                        <option>Electrification</option>
+                        <option>Zero Gravity</option>
+                        <option>Dark Shadow</option>
+                        <option>Creation</option>
+                        <option>Navel Laser</option>
+                        <option>Brainwashing</option>
+                        <option>Erasure</option>
+                        <option>Warp Gate</option>
+                        <option>Ice</option>
+                    </optgroup>
+                    <optgroup label="Transformation Quirks">
+                        <option>Hardening</option>
+                        <option>Frog</option>
+                        <option>Invisibility</option>
+                        <option>Permeation</option>
+                        <option>Gigantification</option>
+                        <option>Steel</option>
+                        <option>Big Fist</option>
+                        <option>Sugar Rush</option>
+                    </optgroup>
+                    <optgroup label="Mutant Quirks">
+                        <option>Engine</option>
+                        <option>Earphone Jack</option>
+                        <option>Tape</option>
+                        <option>Acid</option>
+                        <option>Tail</option>
+                        <option>Dupli-Arms</option>
+                        <option>Pop Off</option>
+                        <option>Anivoice</option>
+                    </optgroup>
+                    <option>Quirkless (just like Deku once was!)</option>
+                </select>
+                <p class="error" id="quirk-error"></p>
+            </div>
+            <fieldset class="form-row" aria-describedby="course-error">
+                <legend>Which course are you applying for?</legend>
+                <label class="choice">
+                    <input id="herocourse" type="radio" name="choose_class" value="Hero Course">
+                    Hero Course
+                </label>
+                <label class="choice">
+                    <input id="supportcourse" type="radio" name="choose_class" value="Support Course">
+                    Support Course
+                </label>
+                <p class="error" id="course-error"></p>
+            </fieldset>
+            <div id="reason" class="form-row">
+                <label for="why">Why do you want to be a hero? <span class="credit">(optional)</span></label>
+                <textarea name="why" id="why" rows="6" maxlength="500"></textarea>
+                <p class="char-count" id="why-count">0 / 500</p>
+            </div>
+            <div class="form-row">
+                <label class="choice">
+                    <input id="promise" type="checkbox" aria-describedby="promise-error">
+                    I promise to go beyond - Plus Ultra!
+                </label>
+                <p class="error" id="promise-error"></p>
+            </div>
+            <div class="form-row button-row">
+                <button type="submit" class="btn btn-primary">Submit Application</button>
+                <button type="reset" class="btn btn-secondary">Start Over</button>
+            </div>
+        </form>
+        <div id="result" role="status" aria-live="polite"></div>
+    </main>
+    <footer>&copy; 2026 Kepu Fifita<p class="credit">AI assistance (Claude) was used to help write the form JavaScript and to enhance this version of the site's design.</p></footer>
+    <script src="apply.js"></script>
+</body>
+</html>

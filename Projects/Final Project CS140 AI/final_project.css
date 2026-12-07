@@ -1,0 +1,564 @@
+/* =========================================================
+   Go Beyond! — My Hero Academia fan site
+   Enhanced stylesheet (AI-assisted version)
+   ========================================================= */
+
+/* ---------- Theme variables ---------- */
+:root{
+    --ua-blue: rgb(22, 0, 147);
+    --ua-blue-dark: #0d005c;
+    --hero-green: #2e8b57;
+    --hero-green-light: #3cb371;
+    --plus-ultra-red: #d7263d;
+    --gold: #ffc914;
+    --bg: #eef5ff;
+    --surface: #ffffff;
+    --text: #1b1b2f;
+    --muted: #5c5c70;
+    --radius: 12px;
+    --shadow: 0 4px 14px rgba(13, 0, 92, 0.15);
+    --shadow-hover: 0 10px 24px rgba(13, 0, 92, 0.28);
+    --heading-font: "Bangers", Impact, "Arial Black", sans-serif;
+    --body-font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+/* Villains page swaps in a darker, red theme */
+body.villain-theme{
+    --ua-blue: #3a0d12;
+    --ua-blue-dark: #1f0508;
+    --hero-green: #8b1e2d;
+    --hero-green-light: #b3273a;
+    --bg: #f7ecee;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after{
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior: smooth;
+}
+body{
+    margin: 0;
+    font-family: var(--body-font);
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+    /* comic-style halftone dots */
+    background-image: radial-gradient(rgba(22, 0, 147, 0.07) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main{
+    flex: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+h1, h2, h3{
+    font-family: var(--heading-font);
+    letter-spacing: 1px;
+    font-weight: normal;
+    line-height: 1.2;
+}
+h2{
+    font-size: 2.2rem;
+    color: var(--ua-blue);
+    margin: 30px 0 10px;
+}
+h3{
+    font-size: 1.6rem;
+    margin: 10px 0 5px;
+}
+a{
+    color: var(--ua-blue);
+    font-weight: 600;
+}
+a:hover{
+    color: var(--plus-ultra-red);
+}
+:focus-visible{
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+img{
+    max-width: 100%;
+}
+figure{
+    margin: 0;
+}
+
+/* Skip link for keyboard users */
+.skip-link{
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--gold);
+    color: black;
+    padding: 8px 14px;
+    z-index: 100;
+}
+.skip-link:focus{
+    left: 10px;
+    top: 10px;
+}
+
+/* ---------- Header ---------- */
+header{
+    text-align: center;
+    color: white;
+    padding: 40px 20px 30px;
+    background:
+        linear-gradient(135deg, rgba(22, 0, 147, 0.92), rgba(46, 139, 87, 0.85)),
+        repeating-linear-gradient(-45deg, transparent 0 20px, rgba(255, 255, 255, 0.05) 20px 40px);
+    border-bottom: 6px solid var(--gold);
+}
+body.villain-theme header{
+    background:
+        linear-gradient(135deg, rgba(31, 5, 8, 0.95), rgba(139, 30, 45, 0.9)),
+        repeating-linear-gradient(-45deg, transparent 0 20px, rgba(255, 255, 255, 0.05) 20px 40px);
+    border-bottom-color: var(--plus-ultra-red);
+}
+header h1{
+    margin: 0;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    text-shadow: 3px 3px 0 black, -1px -1px 0 black;
+}
+.tagline{
+    margin: 8px 0 0;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* ---------- Navigation ---------- */
+nav{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px;
+    background-color: var(--ua-blue-dark);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+nav a{
+    color: white;
+    text-decoration: none;
+    font-family: var(--heading-font);
+    font-weight: normal;
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+nav a:hover{
+    background-color: var(--hero-green-light);
+    color: black;
+    transform: translateY(-2px);
+}
+nav a.current{
+    background-color: white;
+    color: var(--ua-blue);
+    border-color: var(--gold);
+}
+
+/* ---------- Footer ---------- */
+footer{
+    text-align: center;
+    padding: 20px;
+    background-color: var(--ua-blue-dark);
+    color: white;
+    margin-top: 40px;
+}
+footer .credit{
+    color: #c8c8e0;
+}
+
+/* ---------- Shared content blocks ---------- */
+.intro,
+.about{
+    text-align: center;
+}
+.intro p,
+.about > p{
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.panel{
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 25px;
+    margin: 20px auto;
+}
+.credit{
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 4px 0;
+}
+.page-img{
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 15px auto 0;
+    border-radius: var(--radius);
+    border: 4px solid white;
+    box-shadow: var(--shadow);
+}
+.plus-ultra{
+    display: inline-block;
+    font-family: var(--heading-font);
+    font-size: 2rem;
+    color: var(--plus-ultra-red);
+    text-shadow: 2px 2px 0 var(--gold);
+    transform: rotate(-3deg);
+    margin: 10px 0;
+}
+
+/* Video */
+iframe{
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* Home page quick links */
+.explore{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+.explore a{
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: normal;
+    background-color: var(--surface);
+    border-top: 6px solid var(--ua-blue);
+    border-radius: var(--radius);
+    padding: 15px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.explore a:hover{
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+.explore a.villain-link{
+    border-top-color: var(--plus-ultra-red);
+}
+.explore a.apply-link{
+    border-top-color: var(--gold);
+}
+.explore h3{
+    color: var(--ua-blue);
+    margin-top: 0;
+}
+
+/* ---------- Character cards ---------- */
+.cards{
+    display: grid;
+    /* cards are 240-300px wide and the whole row is centered */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 300px));
+    justify-content: center;
+    gap: 24px;
+    margin: 20px 0;
+}
+.card{
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+.card:hover{
+    transform: translateY(-6px) rotate(-0.5deg);
+    box-shadow: var(--shadow-hover);
+}
+.card img{
+    width: 100%;
+    /* portrait frame that matches the character art, so little gets cropped */
+    aspect-ratio: 3 / 4;
+    height: auto;
+    object-fit: cover;
+    /* keep the faces in view: center sideways, a bit above middle vertically */
+    object-position: center 25%;
+    background-color: #f4f4f4;
+    border-bottom: 5px solid var(--ua-blue);
+}
+.card .credit{
+    padding: 0 15px;
+}
+.card h3{
+    color: var(--ua-blue);
+    padding: 0 15px;
+}
+.card p{
+    padding: 0 15px;
+    margin: 4px 0;
+}
+.card p:last-child{
+    padding-bottom: 15px;
+}
+.quirk-tag{
+    display: inline-block;
+    background-color: var(--gold);
+    color: black;
+    font-weight: bold;
+    font-size: 0.85rem;
+    padding: 1px 10px;
+    border-radius: 999px;
+}
+body.villain-theme .quirk-tag{
+    background-color: var(--plus-ultra-red);
+    color: white;
+}
+
+/* ---------- Story arc table ---------- */
+.table-wrap{
+    overflow-x: auto;
+    margin: 20px auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+#yum{
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--surface);
+    text-align: left;
+}
+#yum caption{
+    font-family: var(--heading-font);
+    font-size: 1.6rem;
+    color: white;
+    background-color: var(--ua-blue);
+    padding: 10px;
+    letter-spacing: 1px;
+}
+#yum th{
+    background-color: var(--ua-blue-dark);
+    color: white;
+    padding: 10px 14px;
+}
+#yum td{
+    padding: 12px 14px;
+    border-bottom: 1px solid #d8dcef;
+    vertical-align: top;
+}
+#yum td:first-child{
+    font-weight: bold;
+    color: var(--ua-blue);
+    white-space: nowrap;
+}
+#yum tbody tr:nth-child(odd){
+    background-color: #e3f0ff;
+}
+#yum tbody tr:hover{
+    background-color: #fff4c7;
+}
+
+/* ---------- Application form ---------- */
+#uaForm{
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 25px 30px;
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    border-top: 8px solid var(--ua-blue);
+    box-shadow: var(--shadow);
+}
+.form-row{
+    margin-bottom: 18px;
+}
+.form-row > label:not(.choice),
+fieldset legend{
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+fieldset{
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+.choice{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 20px;
+    cursor: pointer;
+}
+input[type="text"],
+select,
+textarea{
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    border: 2px solid #c5c9e0;
+    border-radius: 8px;
+    background-color: #fafbff;
+    transition: border-color 0.2s;
+}
+input[type="text"]:focus,
+select:focus,
+textarea:focus{
+    border-color: var(--ua-blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(22, 0, 147, 0.15);
+}
+input[type="radio"],
+input[type="checkbox"]{
+    width: 18px;
+    height: 18px;
+    accent-color: var(--ua-blue);
+}
+textarea{
+    resize: vertical;
+}
+.char-count{
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: right;
+    margin: 2px 0 0;
+}
+.form-row.invalid input[type="text"],
+.form-row.invalid select,
+.form-row.invalid textarea{
+    border-color: var(--plus-ultra-red);
+}
+.error{
+    color: var(--plus-ultra-red);
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin: 4px 0 0;
+    min-height: 1em;
+}
+.button-row{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.btn{
+    font-family: var(--heading-font);
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: 3px solid black;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 black;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn:hover{
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 black;
+}
+.btn:active{
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 black;
+}
+.btn-primary{
+    background-color: var(--gold);
+    color: black;
+}
+.btn-secondary{
+    background-color: white;
+    color: black;
+}
+
+/* Result / acceptance letter */
+#result{
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    font-weight: bold;
+}
+#result.error-box{
+    color: var(--plus-ultra-red);
+}
+.letter{
+    text-align: left;
+    font-weight: normal;
+    background-color: #fffdf3;
+    border: 3px double var(--ua-blue);
+    border-radius: var(--radius);
+    padding: 20px 25px;
+    box-shadow: var(--shadow);
+    animation: pop-in 0.4s ease-out;
+}
+.letter h3{
+    text-align: center;
+    color: var(--ua-blue);
+    font-size: 2rem;
+}
+.letter dl{
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 14px;
+}
+.letter dt{
+    font-weight: bold;
+}
+.letter dd{
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+@keyframes pop-in{
+    from{ opacity: 0; transform: scale(0.9); }
+    to{ opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px){
+    main{
+        padding: 12px;
+    }
+    nav{
+        position: static;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    nav a{
+        text-align: center;
+        padding: 10px;
+    }
+    #uaForm{
+        padding: 20px 16px;
+    }
+    #yum td:first-child{
+        white-space: normal;
+    }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce){
+    *,
+    *::before,
+    *::after{
+        transition: none !important;
+        animation: none !important;
+    }
+    html{
+        scroll-behavior: auto;
+    }
+}
